@@ -64,9 +64,19 @@ figure for each version separately.
 \* Flanders' lidar is 8–10 years older than GEM-15's imagery, so its results are marked as less reliable (hollow
 markers).
 
-**Terraces.** At Uxue, 2,168 terrace risers were mapped by hand on the lidar. These lines are not distributed here.
-The 3,129 transects across them give 1,150 clear risers (lidar step ≥ 0.5 m); 534 of them are ≥ 30 m from the next
-riser.
+**Terraces.** At Uxue, Prof. Josu Narbarte (Public University of Navarre, UPNA) mapped 2,168 terrace risers
+(280 km) by hand on the lidar. These lines are unpublished and are not distributed here. They were filtered as follows:
+
+| Step | Kept |
+|---|---|
+| Mapped riser lines | 2,168 |
+| Lines ≥ 20 m long | 2,152 |
+| Transects across them (one per ~100 m of line, > 60 m inside the site box) | 3,129 |
+| Room to fit the step: next mapped riser ≥ 12 m away | 2,215 |
+| Real step in the 0.5 m lidar (≥ 0.5 m, clean fit) | 1,150 risers |
+| Risers ≥ 30 m from the next one (2 GEM-15 cells) | 534 risers |
+
+The 1,150 risers have a median lidar step of 1.5 m (interquartile range 1.1–2.1 m).
 
 ## Data used
 
@@ -110,6 +120,8 @@ No data are included in this repository; the table lists the sources. Every inpu
 
 ## Code
 
+All scripts are in [code/](code/).
+
 | Step | Script | What it does |
 |---|---|---|
 | Data | `01_gee_export.py` | GEM-15, GLO-30, FABDEM, WorldCover and AHN4 from Earth Engine, on GEM-15's grid for each site |
@@ -124,9 +136,7 @@ No data are included in this repository; the table lists the sources. Every inpu
 | Figures | `20_figures.py`, `21_fig_bare_earth.py` | F1–F6 for one GEM-15 version |
 | | `22_compare_versions.py`, `23_overlay_versions.py` | v1 vs v1.1 figures |
 
-Shared settings (sites, paths, GEM-15 version) are in [config.py](config.py), helpers in [common.py](common.py) and
-figure style in [style.py](style.py). The GEM-15 version is chosen with the `GEM_VERSION` environment variable
-(`v1` or `v1_1`).
+Shared settings (sites, paths, GEM-15 version) are in [config.py](code/config.py), helpers in [common.py](code/common.py). 
 
 ## Caveats
 

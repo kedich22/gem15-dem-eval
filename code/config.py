@@ -1,6 +1,6 @@
 """Shared configuration: sites, paths, GEM-15 version.
 
-Data layout (root = $GEM15_DATA, default ./data):
+Data layout (root = $GEM15_DATA, default data/ at the repo root):
   raw/                      downloads (see README, "Data")
   grids/<site>/             every DEM and the lidar on the site's grid (shared by both GEM-15 versions),
                             except GEM-15 itself: gem15_v1.tif, gem15_v1_1.tif
@@ -17,7 +17,7 @@ GEM_VERSION = os.environ.get("GEM_VERSION", "v1_1")
 assert GEM_VERSION in ("v1", "v1_1"), GEM_VERSION
 VERSION_LABEL = {"v1": "GEM-15 v1", "v1_1": "GEM-15 v1.1"}
 
-DATA = Path(os.environ.get("GEM15_DATA", Path(__file__).resolve().parent / "data"))
+DATA = Path(os.environ.get("GEM15_DATA", Path(__file__).resolve().parent.parent / "data"))
 RAW = Path(os.environ.get("GEM15_RAW", DATA / "raw"))
 GRIDS = DATA / "grids"
 RESULTS = DATA / "results"
